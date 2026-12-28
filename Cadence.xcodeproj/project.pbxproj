@@ -1,0 +1,732 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0887E97E0FE52AAAB0B34E3F /* CalendarMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357828893BD58D08F75C4B76 /* CalendarMathTests.swift */; };
+		0E105597EFBF53C80CDF0535 /* CountdownStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB41A734E913A201B0C788D /* CountdownStore.swift */; };
+		1DF6EDCA49D03F67F6F0B37C /* WidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CF411AD8A539C43AB4604FF /* WidgetData.swift */; };
+		1FC9EFD375DCA10BFEA0AA67 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29608E58ADCE4E1E65630975 /* DashboardView.swift */; };
+		225CE0E997BA1593E4752101 /* CountdownMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFFC67128C4D79755BE655BD /* CountdownMath.swift */; };
+		2CE3DD45E56AEBF512FA11FE /* NotificationPlanTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AA5D1823DF7EA33B2F6535D /* NotificationPlanTests.swift */; };
+		371F883E4DB2D686B377A524 /* SetupProbeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 733F75F34F458B513B134931 /* SetupProbeTests.swift */; };
+		3F51C42B7ED6582D89671879 /* NotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66F05D1DE5BECD3F6460B329 /* NotificationScheduler.swift */; };
+		41619318513B4EFA18E48177 /* ImportExport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177C7C237820F4EC652A41C5 /* ImportExport.swift */; };
+		44211FAB9E9D46338D38CC2C /* Gauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D2964F7D9E4A5D181A103B /* Gauge.swift */; };
+		4AB43A95E2C2DE46B0F4540B /* NotificationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09647EFAF2BAA995B8C24576 /* NotificationPlan.swift */; };
+		4F5BD0C785124D42BF5835D2 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BB5A7427DC98A062294D171 /* CloudSync.swift */; };
+		530C44D2D3D337485959FB7F /* CadenceWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 307A3F40F7B74A122F13CE7F /* CadenceWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		5FBFCD08B2E6EACF5F322EE4 /* NotificationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09647EFAF2BAA995B8C24576 /* NotificationPlan.swift */; };
+		6142EF78B8D154B00992F832 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E416558B427D700B83AD2F95 /* Theme.swift */; };
+		660748F32AB5EB938617A0FE /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E416558B427D700B83AD2F95 /* Theme.swift */; };
+		68D6A42F083675BD3080D821 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BA77EC172234039CD7948BB /* AppModel.swift */; };
+		6C5A969F37EE35B644C7F57E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A43728D47A1365C8A6A3053 /* Assets.xcassets */; };
+		6E5D98D74AF18C21A23C4301 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F3E4E2220EDA405183B3EC /* Models.swift */; };
+		72F043417F66911DD956D506 /* CadenceConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526E2604ADC0CD0F1C93C33 /* CadenceConfiguration.swift */; };
+		75489176201A2A9D225B321B /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4039AB35E991CD7FEEFF4CE2 /* HistoryView.swift */; };
+		7B8F58C8767AB8F132251C5E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F3E4E2220EDA405183B3EC /* Models.swift */; };
+		7CA2B66E10A7FFC55DF2E2EF /* CountdownStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3475E1A5995452B79F8A0852 /* CountdownStoreTests.swift */; };
+		81020E22895E65A594D2C8B6 /* ResetIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9470DE55415BF7C124F0BE /* ResetIntent.swift */; };
+		853C8B36EBCF61C36F89DF51 /* ResetBehaviorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336D386397DB5C5B5955E42D /* ResetBehaviorTests.swift */; };
+		8C1704038F6F18D856DF7A7E /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E416558B427D700B83AD2F95 /* Theme.swift */; };
+		9A33690378D1CE1F8F6FD5D7 /* CountdownListRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01E4D1F40303D6CD8930566D /* CountdownListRow.swift */; };
+		9C47F76EFBC7E460F9FD8DA5 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAACDF92DBAED006A5636D71 /* ModelTests.swift */; };
+		A35F873B34FB4D0E7CCF068D /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F3E4E2220EDA405183B3EC /* Models.swift */; };
+		A58A305C811FBDDBDE5FD119 /* NotificationPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09647EFAF2BAA995B8C24576 /* NotificationPlan.swift */; };
+		AD7B6C97036F26A1FA355392 /* ResetSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62EC2FCD814A11B2FCEF8F7E /* ResetSheet.swift */; };
+		B3E133464E3470765C7F0DD0 /* DetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF7988BAE5DCD1A682D5C19E /* DetailView.swift */; };
+		BB757D02FDE6E976C111FFBB /* CountdownCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B1B0773654BF2E67A53213 /* CountdownCard.swift */; };
+		BE8A12D0D1580FAA261C526E /* CountdownStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB41A734E913A201B0C788D /* CountdownStore.swift */; };
+		BFBE7CA7D9AB5276ECF18749 /* Gauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D2964F7D9E4A5D181A103B /* Gauge.swift */; };
+		C276AA0C2B156F994FB8DFC2 /* CountdownMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFFC67128C4D79755BE655BD /* CountdownMath.swift */; };
+		C2BBA3D73D4FC15BEEF2F181 /* CadenceWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9101099A6F10CC45C36668DF /* CadenceWidget.swift */; };
+		C48E629A9E14BFCF2C97B7DC /* CadenceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54A336AE10C79F0C038C3530 /* CadenceApp.swift */; };
+		C9D57C7CD9A6B9CF3E339906 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 453D68489D5A86F99F55DC3B /* SettingsView.swift */; };
+		CE5A3DDEFDE80C2CEB122B50 /* CountdownStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBB41A734E913A201B0C788D /* CountdownStore.swift */; };
+		CF87DFA99B84400BEC68833A /* CountdownMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFFC67128C4D79755BE655BD /* CountdownMath.swift */; };
+		CFBEA6F6A718A3F2EC09B1DB /* EditorComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7379C68D4D89B487CFF510B2 /* EditorComponents.swift */; };
+		D03608580481CCE8AA3E5C82 /* EditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ADE0589C9BB5BF72A9F18B1 /* EditorView.swift */; };
+		DA15063AE5A48216119C9BE1 /* Gauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38D2964F7D9E4A5D181A103B /* Gauge.swift */; };
+		E85B35ECC901731BCAB9BF30 /* Templates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2FF1C0A96BEA624319EE252C /* Templates.swift */; };
+		EA3DBF8A6225EAEE7E8F5843 /* CountdownMathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AEA32E230EEF45D127BB310 /* CountdownMathTests.swift */; };
+		EF0944D63057AF7AE611626C /* FormComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59B820CC8620999DDFB74C62 /* FormComponents.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		DDF4E4CD8C802363CA2AE32F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9FA114BF81E88A4D01B65D31 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C49449D9B75B7D11E5786F97;
+			remoteInfo = CadenceWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		D57FF7F6BEE70DC10BCD928E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				530C44D2D3D337485959FB7F /* CadenceWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		01E4D1F40303D6CD8930566D /* CountdownListRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownListRow.swift; sourceTree = "<group>"; };
+		09647EFAF2BAA995B8C24576 /* NotificationPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPlan.swift; sourceTree = "<group>"; };
+		0A43728D47A1365C8A6A3053 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0E9470DE55415BF7C124F0BE /* ResetIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetIntent.swift; sourceTree = "<group>"; };
+		177C7C237820F4EC652A41C5 /* ImportExport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportExport.swift; sourceTree = "<group>"; };
+		1AEA32E230EEF45D127BB310 /* CountdownMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownMathTests.swift; sourceTree = "<group>"; };
+		2747B5C0BD75EFECA1D2569B /* Cadence.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Cadence.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		29608E58ADCE4E1E65630975 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		2BA77EC172234039CD7948BB /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		2FF1C0A96BEA624319EE252C /* Templates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Templates.swift; sourceTree = "<group>"; };
+		307A3F40F7B74A122F13CE7F /* CadenceWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = CadenceWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		336D386397DB5C5B5955E42D /* ResetBehaviorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetBehaviorTests.swift; sourceTree = "<group>"; };
+		3475E1A5995452B79F8A0852 /* CountdownStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownStoreTests.swift; sourceTree = "<group>"; };
+		357828893BD58D08F75C4B76 /* CalendarMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMathTests.swift; sourceTree = "<group>"; };
+		38D2964F7D9E4A5D181A103B /* Gauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gauge.swift; sourceTree = "<group>"; };
+		4039AB35E991CD7FEEFF4CE2 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		453D68489D5A86F99F55DC3B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		4BB5A7427DC98A062294D171 /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
+		53DC5566E2688823A894040D /* CadenceTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CadenceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		54A336AE10C79F0C038C3530 /* CadenceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CadenceApp.swift; sourceTree = "<group>"; };
+		59B820CC8620999DDFB74C62 /* FormComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormComponents.swift; sourceTree = "<group>"; };
+		62EC2FCD814A11B2FCEF8F7E /* ResetSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResetSheet.swift; sourceTree = "<group>"; };
+		66F05D1DE5BECD3F6460B329 /* NotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationScheduler.swift; sourceTree = "<group>"; };
+		6AA5D1823DF7EA33B2F6535D /* NotificationPlanTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationPlanTests.swift; sourceTree = "<group>"; };
+		733F75F34F458B513B134931 /* SetupProbeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupProbeTests.swift; sourceTree = "<group>"; };
+		7379C68D4D89B487CFF510B2 /* EditorComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorComponents.swift; sourceTree = "<group>"; };
+		7ADE0589C9BB5BF72A9F18B1 /* EditorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorView.swift; sourceTree = "<group>"; };
+		8CF411AD8A539C43AB4604FF /* WidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetData.swift; sourceTree = "<group>"; };
+		9101099A6F10CC45C36668DF /* CadenceWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CadenceWidget.swift; sourceTree = "<group>"; };
+		A6F3E4E2220EDA405183B3EC /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		AAACDF92DBAED006A5636D71 /* ModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelTests.swift; sourceTree = "<group>"; };
+		CF7988BAE5DCD1A682D5C19E /* DetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailView.swift; sourceTree = "<group>"; };
+		DBB41A734E913A201B0C788D /* CountdownStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownStore.swift; sourceTree = "<group>"; };
+		DFFC67128C4D79755BE655BD /* CountdownMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownMath.swift; sourceTree = "<group>"; };
+		E3B1B0773654BF2E67A53213 /* CountdownCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownCard.swift; sourceTree = "<group>"; };
+		E416558B427D700B83AD2F95 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		E526E2604ADC0CD0F1C93C33 /* CadenceConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CadenceConfiguration.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		32DE8F94079C0C518E8C9118 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				E3B1B0773654BF2E67A53213 /* CountdownCard.swift */,
+				01E4D1F40303D6CD8930566D /* CountdownListRow.swift */,
+				29608E58ADCE4E1E65630975 /* DashboardView.swift */,
+				CF7988BAE5DCD1A682D5C19E /* DetailView.swift */,
+				7379C68D4D89B487CFF510B2 /* EditorComponents.swift */,
+				7ADE0589C9BB5BF72A9F18B1 /* EditorView.swift */,
+				59B820CC8620999DDFB74C62 /* FormComponents.swift */,
+				4039AB35E991CD7FEEFF4CE2 /* HistoryView.swift */,
+				62EC2FCD814A11B2FCEF8F7E /* ResetSheet.swift */,
+				453D68489D5A86F99F55DC3B /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		3DDC978E90EF91105364B946 /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				DFFC67128C4D79755BE655BD /* CountdownMath.swift */,
+				09647EFAF2BAA995B8C24576 /* NotificationPlan.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		6457996DE545CA96ED2342BA /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				A6F3E4E2220EDA405183B3EC /* Models.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		67B5B8D7B8E532393EB37327 /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				E526E2604ADC0CD0F1C93C33 /* CadenceConfiguration.swift */,
+				9101099A6F10CC45C36668DF /* CadenceWidget.swift */,
+				0E9470DE55415BF7C124F0BE /* ResetIntent.swift */,
+				8CF411AD8A539C43AB4604FF /* WidgetData.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+		6A9F1C3B6267176F20AE4B03 = {
+			isa = PBXGroup;
+			children = (
+				80927EF57C41AC62B2B634ED /* App */,
+				67B5B8D7B8E532393EB37327 /* Extension */,
+				881C78F8E4400412B32350C1 /* Resources */,
+				C6537590FF0355D3BBEE48F4 /* Shared */,
+				B047DFEDF445B494EFA692A8 /* Tests */,
+				ADFE63F9A7B11522B6C8E81A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		80927EF57C41AC62B2B634ED /* App */ = {
+			isa = PBXGroup;
+			children = (
+				54A336AE10C79F0C038C3530 /* CadenceApp.swift */,
+				FE4DAE739D0518E78B74E461 /* Model */,
+				949FF0CA0EFABBE8B13CA0FD /* Services */,
+				32DE8F94079C0C518E8C9118 /* Views */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		881C78F8E4400412B32350C1 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0A43728D47A1365C8A6A3053 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		89A012D4B4B2570C117C7B2B /* Persistence */ = {
+			isa = PBXGroup;
+			children = (
+				DBB41A734E913A201B0C788D /* CountdownStore.swift */,
+			);
+			path = Persistence;
+			sourceTree = "<group>";
+		};
+		949FF0CA0EFABBE8B13CA0FD /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				4BB5A7427DC98A062294D171 /* CloudSync.swift */,
+				177C7C237820F4EC652A41C5 /* ImportExport.swift */,
+				66F05D1DE5BECD3F6460B329 /* NotificationScheduler.swift */,
+				2FF1C0A96BEA624319EE252C /* Templates.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		ADFE63F9A7B11522B6C8E81A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2747B5C0BD75EFECA1D2569B /* Cadence.app */,
+				53DC5566E2688823A894040D /* CadenceTests.xctest */,
+				307A3F40F7B74A122F13CE7F /* CadenceWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		B047DFEDF445B494EFA692A8 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				357828893BD58D08F75C4B76 /* CalendarMathTests.swift */,
+				1AEA32E230EEF45D127BB310 /* CountdownMathTests.swift */,
+				3475E1A5995452B79F8A0852 /* CountdownStoreTests.swift */,
+				AAACDF92DBAED006A5636D71 /* ModelTests.swift */,
+				6AA5D1823DF7EA33B2F6535D /* NotificationPlanTests.swift */,
+				336D386397DB5C5B5955E42D /* ResetBehaviorTests.swift */,
+				733F75F34F458B513B134931 /* SetupProbeTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		C2A22294A6069E74992C68B3 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				38D2964F7D9E4A5D181A103B /* Gauge.swift */,
+				E416558B427D700B83AD2F95 /* Theme.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		C6537590FF0355D3BBEE48F4 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C2A22294A6069E74992C68B3 /* Design */,
+				3DDC978E90EF91105364B946 /* Engine */,
+				6457996DE545CA96ED2342BA /* Model */,
+				89A012D4B4B2570C117C7B2B /* Persistence */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		FE4DAE739D0518E78B74E461 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				2BA77EC172234039CD7948BB /* AppModel.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1D9D0CF3C214130166213D80 /* Cadence */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07126B28B5B904C139BBD128 /* Build configuration list for PBXNativeTarget "Cadence" */;
+			buildPhases = (
+				1F5350DE3B53E65CAAF89D1D /* Sources */,
+				BFA5A0EE784FE6F59E5E0293 /* Resources */,
+				D57FF7F6BEE70DC10BCD928E /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5AF6FF5657CA3A36556D2519 /* PBXTargetDependency */,
+			);
+			name = Cadence;
+			packageProductDependencies = (
+			);
+			productName = Cadence;
+			productReference = 2747B5C0BD75EFECA1D2569B /* Cadence.app */;
+			productType = "com.apple.product-type.application";
+		};
+		3C958ED18FAE60638046C026 /* CadenceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 66B1F7C89C12897815378340 /* Build configuration list for PBXNativeTarget "CadenceTests" */;
+			buildPhases = (
+				94943CCF8CDAF6F711DB61FA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CadenceTests;
+			packageProductDependencies = (
+			);
+			productName = CadenceTests;
+			productReference = 53DC5566E2688823A894040D /* CadenceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C49449D9B75B7D11E5786F97 /* CadenceWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F6421269440537EC862E4BCF /* Build configuration list for PBXNativeTarget "CadenceWidgets" */;
+			buildPhases = (
+				AA164C4BC6A2ADBE95C309B9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CadenceWidgets;
+			packageProductDependencies = (
+			);
+			productName = CadenceWidgets;
+			productReference = 307A3F40F7B74A122F13CE7F /* CadenceWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9FA114BF81E88A4D01B65D31 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 6735F591880E2DF1BC393107 /* Build configuration list for PBXProject "Cadence" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 6A9F1C3B6267176F20AE4B03;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ADFE63F9A7B11522B6C8E81A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				1D9D0CF3C214130166213D80 /* Cadence */,
+				C49449D9B75B7D11E5786F97 /* CadenceWidgets */,
+				3C958ED18FAE60638046C026 /* CadenceTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BFA5A0EE784FE6F59E5E0293 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C5A969F37EE35B644C7F57E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1F5350DE3B53E65CAAF89D1D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				68D6A42F083675BD3080D821 /* AppModel.swift in Sources */,
+				C48E629A9E14BFCF2C97B7DC /* CadenceApp.swift in Sources */,
+				4F5BD0C785124D42BF5835D2 /* CloudSync.swift in Sources */,
+				BB757D02FDE6E976C111FFBB /* CountdownCard.swift in Sources */,
+				9A33690378D1CE1F8F6FD5D7 /* CountdownListRow.swift in Sources */,
+				CF87DFA99B84400BEC68833A /* CountdownMath.swift in Sources */,
+				BE8A12D0D1580FAA261C526E /* CountdownStore.swift in Sources */,
+				1FC9EFD375DCA10BFEA0AA67 /* DashboardView.swift in Sources */,
+				B3E133464E3470765C7F0DD0 /* DetailView.swift in Sources */,
+				CFBEA6F6A718A3F2EC09B1DB /* EditorComponents.swift in Sources */,
+				D03608580481CCE8AA3E5C82 /* EditorView.swift in Sources */,
+				EF0944D63057AF7AE611626C /* FormComponents.swift in Sources */,
+				BFBE7CA7D9AB5276ECF18749 /* Gauge.swift in Sources */,
+				75489176201A2A9D225B321B /* HistoryView.swift in Sources */,
+				41619318513B4EFA18E48177 /* ImportExport.swift in Sources */,
+				7B8F58C8767AB8F132251C5E /* Models.swift in Sources */,
+				4AB43A95E2C2DE46B0F4540B /* NotificationPlan.swift in Sources */,
+				3F51C42B7ED6582D89671879 /* NotificationScheduler.swift in Sources */,
+				AD7B6C97036F26A1FA355392 /* ResetSheet.swift in Sources */,
+				C9D57C7CD9A6B9CF3E339906 /* SettingsView.swift in Sources */,
+				E85B35ECC901731BCAB9BF30 /* Templates.swift in Sources */,
+				6142EF78B8D154B00992F832 /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94943CCF8CDAF6F711DB61FA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0887E97E0FE52AAAB0B34E3F /* CalendarMathTests.swift in Sources */,
+				C276AA0C2B156F994FB8DFC2 /* CountdownMath.swift in Sources */,
+				EA3DBF8A6225EAEE7E8F5843 /* CountdownMathTests.swift in Sources */,
+				CE5A3DDEFDE80C2CEB122B50 /* CountdownStore.swift in Sources */,
+				7CA2B66E10A7FFC55DF2E2EF /* CountdownStoreTests.swift in Sources */,
+				DA15063AE5A48216119C9BE1 /* Gauge.swift in Sources */,
+				9C47F76EFBC7E460F9FD8DA5 /* ModelTests.swift in Sources */,
+				6E5D98D74AF18C21A23C4301 /* Models.swift in Sources */,
+				5FBFCD08B2E6EACF5F322EE4 /* NotificationPlan.swift in Sources */,
+				2CE3DD45E56AEBF512FA11FE /* NotificationPlanTests.swift in Sources */,
+				853C8B36EBCF61C36F89DF51 /* ResetBehaviorTests.swift in Sources */,
+				371F883E4DB2D686B377A524 /* SetupProbeTests.swift in Sources */,
+				660748F32AB5EB938617A0FE /* Theme.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA164C4BC6A2ADBE95C309B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				72F043417F66911DD956D506 /* CadenceConfiguration.swift in Sources */,
+				C2BBA3D73D4FC15BEEF2F181 /* CadenceWidget.swift in Sources */,
+				225CE0E997BA1593E4752101 /* CountdownMath.swift in Sources */,
+				0E105597EFBF53C80CDF0535 /* CountdownStore.swift in Sources */,
+				44211FAB9E9D46338D38CC2C /* Gauge.swift in Sources */,
+				A35F873B34FB4D0E7CCF068D /* Models.swift in Sources */,
+				A58A305C811FBDDBDE5FD119 /* NotificationPlan.swift in Sources */,
+				81020E22895E65A594D2C8B6 /* ResetIntent.swift in Sources */,
+				8C1704038F6F18D856DF7A7E /* Theme.swift in Sources */,
+				1DF6EDCA49D03F67F6F0B37C /* WidgetData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5AF6FF5657CA3A36556D2519 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C49449D9B75B7D11E5786F97 /* CadenceWidgets */;
+			targetProxy = DDF4E4CD8C802363CA2AE32F /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0AC6D37A18265C6868E862C8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/Cadence.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Resources/AppInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cadence.countdown;
+				PRODUCT_NAME = Cadence;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3F0FBE528743079AA25014A5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Resources/Widgets.entitlements;
+				INFOPLIST_FILE = Resources/WidgetInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cadence.countdown.widgets;
+				PRODUCT_NAME = CadenceWidgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		66FA57B5F57FFDBD1C1E8963 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Resources/Cadence.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Resources/AppInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cadence.countdown;
+				PRODUCT_NAME = Cadence;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		7B298AC75CCD651EE74EC9C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Resources/Widgets.entitlements;
+				INFOPLIST_FILE = Resources/WidgetInfo.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cadence.countdown.widgets;
+				PRODUCT_NAME = CadenceWidgets;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9DBE9E0079A7DB194A03BF0C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A689E1BC11344A42CCA247B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cadence.countdown.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C78721ED836CA881972A504D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "-";
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		D702FB8328777E6F85191BAA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGNING_ALLOWED = NO;
+				GENERATE_INFOPLIST_FILE = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cadence.countdown.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		07126B28B5B904C139BBD128 /* Build configuration list for PBXNativeTarget "Cadence" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0AC6D37A18265C6868E862C8 /* Debug */,
+				66FA57B5F57FFDBD1C1E8963 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		66B1F7C89C12897815378340 /* Build configuration list for PBXNativeTarget "CadenceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A689E1BC11344A42CCA247B3 /* Debug */,
+				D702FB8328777E6F85191BAA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6735F591880E2DF1BC393107 /* Build configuration list for PBXProject "Cadence" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C78721ED836CA881972A504D /* Debug */,
+				9DBE9E0079A7DB194A03BF0C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		F6421269440537EC862E4BCF /* Build configuration list for PBXNativeTarget "CadenceWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B298AC75CCD651EE74EC9C0 /* Debug */,
+				3F0FBE528743079AA25014A5 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9FA114BF81E88A4D01B65D31 /* Project object */;
+}

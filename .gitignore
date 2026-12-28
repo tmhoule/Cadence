@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Xcode user and build data
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# XcodeGen output may be regenerated from project.yml, but the project file is
+# tracked for developers who open the repository directly.
