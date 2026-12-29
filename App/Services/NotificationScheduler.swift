@@ -48,7 +48,7 @@ public struct NotificationScheduler {
                 let content = UNMutableNotificationContent()
                 content.title = item.title
                 content.body = item.body
-                content.sound = .default
+                content.sound = item.playsSound ? .default : nil
 
                 let trigger = trigger(for: item)
                 let request = UNNotificationRequest(identifier: item.id,

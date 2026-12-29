@@ -6,13 +6,16 @@ public struct PlannedNotification: Identifiable, Hashable {
     public var body: String
     public var date: Date
     public var repeats: Bool
+    public var playsSound: Bool
 
-    public init(id: String, title: String, body: String, date: Date, repeats: Bool = false) {
+    public init(id: String, title: String, body: String, date: Date, repeats: Bool = false,
+                playsSound: Bool = false) {
         self.id = id
         self.title = title
         self.body = body
         self.date = date
         self.repeats = repeats
+        self.playsSound = playsSound
     }
 }
 
@@ -44,7 +47,8 @@ public enum NotificationPlan {
                     id: "cc.\(countdown.id.uuidString).exp",
                     title: countdown.name,
                     body: "It's time — \(countdown.name) expires today.",
-                    date: expiration
+                    date: expiration,
+                    playsSound: countdown.notify.playsSoundAtExpiration
                 ))
             }
         }
@@ -57,7 +61,8 @@ public enum NotificationPlan {
                 title: countdown.name,
                 body: "\(countdown.name) is past due. Take care of it and reset.",
                 date: next,
-                repeats: true
+                repeats: true,
+                playsSound: countdown.notify.playsSoundAtExpiration
             ))
         }
 

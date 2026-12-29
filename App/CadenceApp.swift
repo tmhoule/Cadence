@@ -17,6 +17,7 @@ struct CadenceApp: App {
             if phase == .active {
                 model.refreshNotifications()
             }
+            model.setAppActive(phase == .active)
         }
     }
 
@@ -29,7 +30,16 @@ struct RootView: View {
     @EnvironmentObject private var model: AppModel
 
     var body: some View {
-        DashboardView()
+        ZStack {
+            DashboardView()
+            if model.showsExpiryFlash {
+                Color.red.opacity(0.55)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.15), value: model.showsExpiryFlash)
     }
 }
 

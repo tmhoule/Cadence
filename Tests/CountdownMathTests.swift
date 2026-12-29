@@ -42,22 +42,22 @@ final class CountdownMathTests: XCTestCase {
     }
 
     func testRemainingPrimaryUnitSelection() {
-        // >= 1 day -> days
-        XCTAssertEqual(Remaining(totalSeconds: 86_400).primaryUnit, .days)
+        // More than 1 day -> days; exactly one day becomes 24 hours.
+        XCTAssertEqual(Remaining(totalSeconds: 86_400).primaryUnit, .hours)
         XCTAssertEqual(Remaining(totalSeconds: 90_000).primaryUnit, .days)
-        // >= 1 hour but < 1 day -> hours
-        XCTAssertEqual(Remaining(totalSeconds: 3_600).primaryUnit, .hours)
+        // More than 1 hour through one day -> hours.
+        XCTAssertEqual(Remaining(totalSeconds: 3_600).primaryUnit, .minutes)
         XCTAssertEqual(Remaining(totalSeconds: 86_399).primaryUnit, .hours)
-        // < 1 hour -> minutes
+        // One hour or less -> minutes.
         XCTAssertEqual(Remaining(totalSeconds: 3_599).primaryUnit, .minutes)
         XCTAssertEqual(Remaining(totalSeconds: 60).primaryUnit, .minutes)
         XCTAssertEqual(Remaining(totalSeconds: 0).primaryUnit, .minutes)
     }
 
     func testRemainingPrimaryValue() {
-        XCTAssertEqual(Remaining(totalSeconds: 86_400).primaryValue, 1)   // 1 day
+        XCTAssertEqual(Remaining(totalSeconds: 86_400).primaryValue, 24)  // 24 hours
         XCTAssertEqual(Remaining(totalSeconds: 172_800).primaryValue, 2)  // 2 days
-        XCTAssertEqual(Remaining(totalSeconds: 3_600).primaryValue, 1)    // 1 hour
+        XCTAssertEqual(Remaining(totalSeconds: 3_600).primaryValue, 60)   // 60 minutes
         XCTAssertEqual(Remaining(totalSeconds: 5_400).primaryValue, 1)    // 1.5 h -> 1
         XCTAssertEqual(Remaining(totalSeconds: 90).primaryValue, 1)       // 1.5 min -> 1
         // 23 h is the largest value that still presents in hours (< 1 day).
@@ -172,20 +172,29 @@ final class CountdownMathTests: XCTestCase {
     }
 
     func testExpirationDateRecurringWhenNowIsBeforeAnchor() {
-        // If "now" is before the anchor, the anchor itself is the next occurrence.
+        // A one-cycle cadence expires one full period after its anchor.
         let c = countdown(mode: .recurring, anchor: date("2024-06-01T00:00:00Z"))
 
         let now = date("2024-05-01T00:00:00Z")
         let expiration = CountdownMath.expirationDate(for: c, now: now, calendar: utc)
-        XCTAssertEqual(expiration, date("2024-06-01T00:00:00Z"))
+        XCTAssertEqual(expiration, date("2024-06-02T00:00:00Z"))
     }
 
     func testExpirationDateRecurringSkipsPastOccurrences() {
-        // Anchor Jan 1, daily. Now is Jan 10 23:00, so the next occurrence is Jan 11 00:00.
+        // With Auto-reset off, a cadence keeps its original expiry so it can
+        // become overdue rather than silently starting another cycle.
         let c = countdown(mode: .recurring, anchor: date("2024-01-01T00:00:00Z"))
 
         let now = date("2024-01-10T23:00:00Z")
         let expiration = CountdownMath.expirationDate(for: c, now: now, calendar: utc)
+        XCTAssertEqual(expiration, date("2024-01-02T00:00:00Z"))
+    }
+
+    func testExpirationDateAutoResetRecurringPicksNextOccurrence() {
+        var c = countdown(mode: .recurring, anchor: date("2024-01-01T00:00:00Z"))
+        c.autoReset = true
+
+        let expiration = CountdownMath.expirationDate(for: c, now: date("2024-01-10T23:00:00Z"), calendar: utc)
         XCTAssertEqual(expiration, date("2024-01-11T00:00:00Z"))
     }
 
@@ -256,7 +265,8 @@ final class CountdownMathTests: XCTestCase {
     }
 
     func testCycleLengthForDailySchedule() {
-        let c = countdown(mode: .recurring, anchor: date("2024-01-01T00:00:00Z"))
+        var c = countdown(mode: .recurring, anchor: date("2024-01-01T00:00:00Z"))
+        c.autoReset = true
 
         // Cycle from Jan 10 00:00 to Jan 11 00:00 = 86,400 s.
         let length = CountdownMath.cycleLength(for: c, now: date("2024-01-10T12:00:00Z"), calendar: utc)
@@ -366,19 +376,19 @@ final class CountdownMathTests: XCTestCase {
     }
 
     func testSnapshotValueAndUnitText() {
-        // 24 h remain -> "1 day left".
+        // 24 h remain -> "24 hours left".
         let c = countdown(mode: .byDate, anchor: date("2024-01-01T00:00:00Z"), byDate: date("2024-01-02T00:00:00Z"))
         let snap = CountdownMath.snapshot(for: c, now: date("2024-01-01T00:00:00Z"), calendar: utc)
-        XCTAssertEqual(snap.valueText, "1")
-        XCTAssertEqual(snap.unitText, "day left")
+        XCTAssertEqual(snap.valueText, "24")
+        XCTAssertEqual(snap.unitText, "hours left")
         XCTAssertFalse(snap.remaining.isZero)
 
-        // 1 day past expiration -> "-1 day overdue".
+        // 1 day past expiration -> "-24 hours overdue".
         let past = countdown(mode: .byDate, anchor: date("2024-01-01T00:00:00Z"), byDate: date("2024-01-02T00:00:00Z"))
         let snapPast = CountdownMath.snapshot(for: past, now: date("2024-01-03T00:00:00Z"), calendar: utc)
         XCTAssertTrue(snapPast.expired)
-        XCTAssertEqual(snapPast.valueText, "-1")
-        XCTAssertEqual(snapPast.unitText, "day overdue")
+        XCTAssertEqual(snapPast.valueText, "-24")
+        XCTAssertEqual(snapPast.unitText, "hours overdue")
     }
 
     func testSnapshotValueTextPluralizes() {

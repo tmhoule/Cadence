@@ -105,15 +105,21 @@ public struct Threshold: Codable, Hashable, Identifiable {
 public struct NotifyPrefs: Codable, Hashable {
     public var atThresholds: Bool
     public var atExpiration: Bool
+    /// Optional so data created before this setting remains decodable.
+    public var soundAtExpiration: Bool?
     public var periodicAfterExpiration: Bool
 
     public init(atThresholds: Bool = true,
-               atExpiration: Bool = true,
-               periodicAfterExpiration: Bool = false) {
+                atExpiration: Bool = true,
+                soundAtExpiration: Bool = true,
+                periodicAfterExpiration: Bool = false) {
         self.atThresholds = atThresholds
         self.atExpiration = atExpiration
+        self.soundAtExpiration = soundAtExpiration
         self.periodicAfterExpiration = periodicAfterExpiration
     }
+
+    public var playsSoundAtExpiration: Bool { soundAtExpiration ?? true }
 }
 
 // MARK: - Categories

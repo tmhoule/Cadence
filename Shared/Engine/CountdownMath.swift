@@ -12,11 +12,12 @@ public struct Remaining {
 
     public var isZero: Bool { totalSeconds == 0 }
 
-    /// The unit we present prominently: days when there is at least a day,
-    /// otherwise hours, otherwise minutes.
+    /// The unit we present prominently. The final full day is shown in hours
+    /// (24 hours), and the final full hour in minutes (60 minutes), so the
+    /// countdown becomes more precise as its deadline approaches.
     public var primaryUnit: TimeUnit {
-        if totalSeconds >= 86_400 { return .days }
-        if totalSeconds >= 3_600 { return .hours }
+        if totalSeconds > 86_400 { return .days }
+        if totalSeconds > 3_600 { return .hours }
         return .minutes
     }
 
@@ -67,9 +68,13 @@ public enum CountdownMath {
     public static func expirationDate(for countdown: Countdown, now: Date, calendar: Calendar) -> Date {
         switch countdown.schedule.mode {
         case .recurring:
-            // Occurrences fall on anchor, anchor+P, anchor+2P, ...; the live
-            // expiration is the first one that has not passed yet.
-            return nextOccurrence(after: now, of: countdown.schedule, in: calendar)
+            // A cadence runs one cycle unless Auto-reset is enabled. This lets
+            // an ordinary cadence reach zero and continue overdue, while an
+            // auto-reset cadence rolls into its next full cycle at expiry.
+            if countdown.isAutoResetEnabled {
+                return nextOccurrence(after: now, of: countdown.schedule, in: calendar)
+            }
+            return advance(countdown.schedule.anchor, by: countdown.schedule.period, calendar: calendar)
         case .byDate:
             let target = countdown.schedule.byDate ?? countdown.schedule.anchor
             guard countdown.isAutoResetEnabled, target <= now else { return target }

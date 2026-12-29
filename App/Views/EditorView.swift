@@ -21,6 +21,7 @@ struct EditorView: View {
     @State private var thresholds: [Threshold] = []
     @State private var notifyAtThresholds = true
     @State private var notifyAtExpiration = true
+    @State private var soundAtExpiration = true
     @State private var notifyPeriodic = false
 
     private let maxThresholdDays = 400
@@ -109,7 +110,12 @@ struct EditorView: View {
                     ThresholdEditorList(thresholds: $thresholds, maxDays: maxThresholdDays)
 
                     Toggle("Honor thresholds", isOn: $hasThresholds)
-                    Toggle("Expiration", isOn: $notifyAtExpiration)
+                }
+
+                section("At Expiry") {
+                    Toggle("Alert", isOn: $notifyAtExpiration)
+                    Toggle("Sound", isOn: $soundAtExpiration)
+                        .disabled(!notifyAtExpiration)
                     Toggle("Periodic reminder", isOn: $notifyPeriodic)
                 }
             }
@@ -155,6 +161,7 @@ struct EditorView: View {
         thresholds = countdown.thresholds
         notifyAtThresholds = countdown.notify.atThresholds
         notifyAtExpiration = countdown.notify.atExpiration
+        soundAtExpiration = countdown.notify.playsSoundAtExpiration
         notifyPeriodic = countdown.notify.periodicAfterExpiration
     }
 
@@ -175,7 +182,6 @@ struct EditorView: View {
         countdown.symbol = symbol
         countdown.categoryID = categoryID
         countdown.paused = paused
-        countdown.autoReset = autoReset
 
         // Keep the existing anchor when editing. Reconstructing Schedule here
         // previously used Date.now as its default anchor, restarting every
@@ -188,12 +194,21 @@ struct EditorView: View {
         } else {
             schedule.byDate = byDate
         }
+
+        // If Auto-reset is turned off mid-cycle, preserve the cycle currently
+        // shown to the user. Without this normalization, reverting to the
+        // original anchor could make the cadence appear immediately overdue.
+        if countdown.isAutoResetEnabled && !autoReset && scheduleMode == .recurring {
+            schedule.anchor = CountdownMath.cycleStart(for: countdown, now: .now, calendar: .current)
+        }
         countdown.schedule = schedule
+        countdown.autoReset = autoReset
 
         countdown.thresholds = hasThresholds ? thresholds : []
         var notify = NotifyPrefs()
         notify.atThresholds = hasThresholds && notifyAtThresholds
         notify.atExpiration = notifyAtExpiration
+        notify.soundAtExpiration = soundAtExpiration
         notify.periodicAfterExpiration = notifyPeriodic
         countdown.notify = notify
 

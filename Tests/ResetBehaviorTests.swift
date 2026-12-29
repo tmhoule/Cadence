@@ -43,7 +43,8 @@ final class ResetBehaviorTests: XCTestCase {
     func testResetToNowWeeklyShiftsExpirationBySevenDays() {
         let now = TestDate.utc(2024, 1, 10, 12, 0, 0) // Wednesday
         let schedule = reset(Schedule(mode: .recurring, period: Period(amount: 1, unit: .weeks)), to: now)
-        let c = Countdown(name: "Weekly", schedule: schedule)
+        var c = Countdown(name: "Weekly", schedule: schedule)
+        c.autoReset = true
 
         XCTAssertEqual(CountdownMath.expirationDate(for: c, now: now, calendar: utc),
                        TestDate.utc(2024, 1, 17, 12, 0, 0))
@@ -55,7 +56,8 @@ final class ResetBehaviorTests: XCTestCase {
         // Jan 31 + 1 month clamps to Feb 29 in a leap year.
         let now = TestDate.utc(2024, 1, 31, 12, 0, 0)
         let schedule = reset(Schedule(mode: .recurring, period: Period(amount: 1, unit: .months)), to: now)
-        let c = Countdown(name: "Monthly", schedule: schedule)
+        var c = Countdown(name: "Monthly", schedule: schedule)
+        c.autoReset = true
 
         XCTAssertEqual(CountdownMath.expirationDate(for: c, now: now, calendar: utc),
                        TestDate.utc(2024, 2, 29, 12, 0, 0))
@@ -81,7 +83,8 @@ final class ResetBehaviorTests: XCTestCase {
         let now = TestDate.utc(2024, 1, 10, 12, 0, 0)
         var schedule = Schedule(mode: .recurring, period: Period(amount: 1, unit: .weeks))
         schedule.anchor = TestDate.utc(2024, 1, 3, 9, 0, 0)
-        let c = Countdown(name: "Weekly", schedule: schedule)
+        var c = Countdown(name: "Weekly", schedule: schedule)
+        c.autoReset = true
 
         XCTAssertEqual(CountdownMath.expirationDate(for: c, now: now, calendar: utc),
                        TestDate.utc(2024, 1, 17, 9, 0, 0))

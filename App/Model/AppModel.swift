@@ -34,10 +34,14 @@ public final class AppModel: ObservableObject {
     public static let generalCategoryFilterID = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
     @Published public var document: StoreDocument
     @Published public var settings: UserSettings
+    @Published public private(set) var showsExpiryFlash = false
 
     private let store: CountdownStore
     private let notifier: NotificationScheduler
     public let sync: CloudSync
+    private var previouslyExpiredIDs: Set<UUID> = []
+    private var hasEstablishedExpiryState = false
+    private var isAppActive = false
 
     public init() {
         self.store = CountdownStore()
@@ -45,6 +49,12 @@ public final class AppModel: ObservableObject {
         self.settings = UserSettings.load()
         self.notifier = NotificationScheduler()
         self.sync = CloudSync(store: store)
+        Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                self?.detectExpiryTransition()
+            }
+        }
     }
 
     // MARK: - Read
@@ -132,6 +142,21 @@ public final class AppModel: ObservableObject {
 
     public func setPaused(_ paused: Bool, for id: UUID) {
         store.update(id) { $0.paused = paused }
+        reload()
+    }
+
+    /// Toggles automatic cycling while retaining the cycle currently in
+    /// progress when it is disabled.
+    public func setAutoReset(_ enabled: Bool, for id: UUID) {
+        store.update(id) { countdown in
+            guard countdown.isAutoResetEnabled != enabled else { return }
+            if !enabled, countdown.schedule.mode == .recurring {
+                countdown.schedule.anchor = CountdownMath.cycleStart(
+                    for: countdown, now: .now, calendar: .current
+                )
+            }
+            countdown.autoReset = enabled
+        }
         reload()
     }
 
@@ -254,6 +279,35 @@ public final class AppModel: ObservableObject {
 
     public func refreshNotifications() {
         notifier.scheduleAll(in: document, announcements: [])
+    }
+
+    /// The app can only flash while it is visibly foregrounded. Local alerts
+    /// still cover expiry while the app is backgrounded or closed.
+    public func setAppActive(_ active: Bool) {
+        isAppActive = active
+        if active { detectExpiryTransition() }
+    }
+
+    private func detectExpiryTransition() {
+        let now = Date.now
+        let expired: Set<UUID> = Set(document.countdowns.compactMap { countdown -> UUID? in
+            guard !countdown.isPaused,
+                  countdown.notify.atExpiration,
+                  CountdownMath.expirationDate(for: countdown, now: now, calendar: .current) <= now
+            else { return nil }
+            return countdown.id
+        })
+        defer {
+            previouslyExpiredIDs = expired
+            hasEstablishedExpiryState = true
+        }
+        guard hasEstablishedExpiryState, isAppActive,
+              !expired.subtracting(previouslyExpiredIDs).isEmpty else { return }
+        showsExpiryFlash = true
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(450))
+            self?.showsExpiryFlash = false
+        }
     }
 
     // MARK: - Widgets & sync
