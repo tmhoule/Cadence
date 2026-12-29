@@ -79,10 +79,10 @@ enum WidgetData {
         CountdownStoreReader.load()
     }
 
-    /// The visible, non-archived countdowns, filtered and ordered per config.
+    /// The visible, active countdowns, filtered and ordered per configuration.
     static func selectedCountdowns(_ document: StoreDocument,
                                    config: CadenceConfigurationIntent) -> [Countdown] {
-        let live = document.countdowns.filter { !$0.archived && !$0.isPaused }
+        let live = document.countdowns.filter { !$0.isPaused }
 
         let selected: [Countdown]
         switch config.mode {
@@ -163,7 +163,7 @@ enum WidgetData {
 
     /// Builds the ordered set of countdowns a configuration asks for, capped.
     static func selected(_ document: StoreDocument, config: CadenceConfigurationIntent) -> [Countdown] {
-        let live = document.countdowns.filter { !$0.archived && !$0.isPaused }
+        let live = document.countdowns.filter { !$0.isPaused }
         let chosen: [Countdown]
         switch config.mode {
         case .pinned:

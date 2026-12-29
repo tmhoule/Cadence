@@ -148,29 +148,4 @@ final class ResetBehaviorTests: XCTestCase {
         XCTAssertEqual(schedule.anchor, anchor)
     }
 
-    // MARK: - Reset history bookkeeping
-
-    func testResetRecordsPreviousExpirationInHistory() {
-        // Before the reset, a daily countdown anchored two days ago at 12:00 expires
-        // tomorrow at 12:00; that value is what the reset history should remember.
-        let now = TestDate.utc(2024, 1, 10, 12, 0, 0)
-        var schedule = Schedule(mode: .recurring, period: Period(amount: 1, unit: .days))
-        schedule.anchor = TestDate.utc(2024, 1, 8, 12, 0, 0)
-        let before = Countdown(name: "Daily", schedule: schedule)
-
-        let previousExpiration = CountdownMath.expirationDate(for: before, now: now, calendar: utc)
-        XCTAssertEqual(previousExpiration, TestDate.utc(2024, 1, 11, 12, 0, 0))
-
-        // After anchoring at now, the previous expiration is no longer the live one.
-        schedule.anchor = now
-        let after = Countdown(name: "Daily", schedule: schedule)
-        let entry = ResetEntry(performedAt: now,
-                               resetTo: now,
-                               previousExpiration: previousExpiration)
-        XCTAssertEqual(entry.previousExpiration, TestDate.utc(2024, 1, 11, 12, 0, 0))
-        XCTAssertEqual(entry.resetTo, now)
-
-        let snap = CountdownMath.snapshot(for: after, now: now, calendar: utc)
-        XCTAssertEqual(snap.remaining.totalSeconds, 86_400)
-    }
 }

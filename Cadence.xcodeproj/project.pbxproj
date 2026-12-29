@@ -27,7 +27,6 @@
 		6C5A969F37EE35B644C7F57E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0A43728D47A1365C8A6A3053 /* Assets.xcassets */; };
 		6E5D98D74AF18C21A23C4301 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F3E4E2220EDA405183B3EC /* Models.swift */; };
 		72F043417F66911DD956D506 /* CadenceConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = E526E2604ADC0CD0F1C93C33 /* CadenceConfiguration.swift */; };
-		75489176201A2A9D225B321B /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4039AB35E991CD7FEEFF4CE2 /* HistoryView.swift */; };
 		7B8F58C8767AB8F132251C5E /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6F3E4E2220EDA405183B3EC /* Models.swift */; };
 		7CA2B66E10A7FFC55DF2E2EF /* CountdownStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3475E1A5995452B79F8A0852 /* CountdownStoreTests.swift */; };
 		81020E22895E65A594D2C8B6 /* ResetIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E9470DE55415BF7C124F0BE /* ResetIntent.swift */; };
@@ -96,7 +95,6 @@
 		3475E1A5995452B79F8A0852 /* CountdownStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownStoreTests.swift; sourceTree = "<group>"; };
 		357828893BD58D08F75C4B76 /* CalendarMathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarMathTests.swift; sourceTree = "<group>"; };
 		38D2964F7D9E4A5D181A103B /* Gauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Gauge.swift; sourceTree = "<group>"; };
-		4039AB35E991CD7FEEFF4CE2 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 		453D68489D5A86F99F55DC3B /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		4BB5A7427DC98A062294D171 /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
 		53DC5566E2688823A894040D /* CadenceTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = CadenceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -131,7 +129,6 @@
 				7379C68D4D89B487CFF510B2 /* EditorComponents.swift */,
 				7ADE0589C9BB5BF72A9F18B1 /* EditorView.swift */,
 				59B820CC8620999DDFB74C62 /* FormComponents.swift */,
-				4039AB35E991CD7FEEFF4CE2 /* HistoryView.swift */,
 				62EC2FCD814A11B2FCEF8F7E /* ResetSheet.swift */,
 				453D68489D5A86F99F55DC3B /* SettingsView.swift */,
 			);
@@ -334,6 +331,18 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					1D9D0CF3C214130166213D80 = {
+						DevelopmentTeam = B886K76GS8;
+						ProvisioningStyle = Automatic;
+					};
+					3C958ED18FAE60638046C026 = {
+						DevelopmentTeam = B886K76GS8;
+						ProvisioningStyle = Automatic;
+					};
+					C49449D9B75B7D11E5786F97 = {
+						DevelopmentTeam = B886K76GS8;
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = 6735F591880E2DF1BC393107 /* Build configuration list for PBXProject "Cadence" */;
@@ -386,7 +395,6 @@
 				D03608580481CCE8AA3E5C82 /* EditorView.swift in Sources */,
 				EF0944D63057AF7AE611626C /* FormComponents.swift in Sources */,
 				BFBE7CA7D9AB5276ECF18749 /* Gauge.swift in Sources */,
-				75489176201A2A9D225B321B /* HistoryView.swift in Sources */,
 				41619318513B4EFA18E48177 /* ImportExport.swift in Sources */,
 				7B8F58C8767AB8F132251C5E /* Models.swift in Sources */,
 				4AB43A95E2C2DE46B0F4540B /* NotificationPlan.swift in Sources */,
@@ -553,14 +561,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGNING_ALLOWED = YES;
-				CODE_SIGNING_REQUIRED = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = B886K76GS8;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = B886K76GS8;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
@@ -635,14 +641,12 @@
 				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
-				CODE_SIGNING_ALLOWED = YES;
-				CODE_SIGNING_REQUIRED = YES;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = B886K76GS8;
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = B886K76GS8;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;

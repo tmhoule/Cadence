@@ -44,21 +44,15 @@ struct ResetCountdownIntent: AppIntent {
     }
 
     /// Mirrors the app's reset: move the schedule's reference to "now" and
-    /// record the change in the countdown's history.
     private func applyReset(to entity: CountdownEntity) {
         let store = CountdownStore()
         store.update(entity.id) { countdown in
-            let previous = CountdownMath.expirationDate(for: countdown, now: .now, calendar: .current)
             switch countdown.schedule.mode {
             case .recurring:
                 countdown.schedule.anchor = .now
             case .byDate:
                 countdown.schedule.byDate = .now
             }
-            countdown.history.insert(
-                ResetEntry(performedAt: .now, resetTo: .now, previousExpiration: previous),
-                at: 0
-            )
         }
     }
 }

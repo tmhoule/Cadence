@@ -39,13 +39,12 @@ final class CountdownStoreTests: XCTestCase {
                                thresholds: [Threshold] = [],
                                notify: NotifyPrefs = NotifyPrefs(),
                                pinned: Bool = false,
-                               order: Int = 0,
-                               archived: Bool = false,
+                                order: Int = 0,
                                createdAt: Date = TestDate.utc(2024, 1, 1, 0, 0, 0),
                                updatedAt: Date = TestDate.utc(2024, 1, 1, 0, 0, 0)) -> Countdown {
         Countdown(id: id, name: name, schedule: schedule, categoryID: categoryID,
                 thresholds: thresholds, notify: notify, pinned: pinned, order: order,
-                archived: archived, createdAt: createdAt, updatedAt: updatedAt)
+                createdAt: createdAt, updatedAt: updatedAt)
     }
 
     // MARK: - Init
@@ -129,16 +128,7 @@ final class CountdownStoreTests: XCTestCase {
         XCTAssertEqual(store.document.countdowns.count, 1)
     }
 
-    // MARK: - Archive / Pin
-
-    func testSetArchived() {
-        let c = makeCountdown(name: "Archivable")
-        store.add(c)
-        store.setArchived(true, for: c.id)
-        XCTAssertTrue(store.document.countdowns.first?.archived ?? false)
-        store.setArchived(false, for: c.id)
-        XCTAssertFalse(store.document.countdowns.first?.archived ?? true)
-    }
+    // MARK: - Pin
 
     func testSetPinned() {
         let c = makeCountdown(name: "Pinnable")

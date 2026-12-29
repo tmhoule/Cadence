@@ -11,7 +11,7 @@ public struct CountdownStoreReader {
     public static func load(at directory: URL) -> StoreDocument? {
         let url = directory.appendingPathComponent("countdown-store.json", isDirectory: false)
         guard let data = try? Data(contentsOf: url) else { return nil }
-        return (try? JSONDecoder.cadence.decode(StoreDocument.self, from: data))
+        return try? JSONDecoder.cadence.decode(StoreDocument.self, from: data)
     }
 
     public static var defaultDirectory: URL {
@@ -92,8 +92,8 @@ public final class CountdownStore {
 
     // MARK: - Read
 
-    public func countdowns(sortedBy: Sorting, showingArchived: Bool = false) -> [Countdown] {
-        let items = document.countdowns.filter { showingArchived || !$0.archived }
+    public func countdowns(sortedBy: Sorting) -> [Countdown] {
+        let items = document.countdowns
         switch sortedBy {
         case .manual:
             return items.sorted { first, second in
@@ -158,10 +158,6 @@ public final class CountdownStore {
     public func delete(id: UUID) {
         document.countdowns.removeAll { $0.id == id }
         touch()
-    }
-
-    public func setArchived(_ archived: Bool, for id: UUID) {
-        update(id) { $0.archived = archived }
     }
 
     public func setPinned(_ pinned: Bool, for id: UUID) {

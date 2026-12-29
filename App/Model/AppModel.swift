@@ -26,36 +26,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable {
     }
 }
 
-/// A one-slot undo log. Captures the countdown before a mutation so the user
-/// can back out.
-public struct UndoEntry: Identifiable {
-    public let id = UUID()
-    public let title: String
-    public let countdownID: UUID
-    public let before: Countdown
-}
-
-public final class UndoLog {
-    public private(set) var entries: [UndoEntry] = []
-
-    public func record(_ title: String, for id: UUID, before: Countdown) {
-        entries.insert(UndoEntry(title: title, countdownID: id, before: before), at: 0)
-        if entries.count > 10 { entries.removeLast(entries.count - 10) }
-    }
-
-    public func entry(for id: UUID) -> UndoEntry? {
-        entries.first { $0.countdownID == id }
-    }
-
-    @discardableResult
-    public func remove(id: UUID) -> UndoEntry? {
-        guard let index = entries.firstIndex(where: { $0.countdownID == id }) else { return nil }
-        return entries.remove(at: index)
-    }
-}
-
-/// Coordinates the store with side effects: notifications, widget reloads,
-/// cloud sync, and undo.
+/// Coordinates the store with side effects: notifications, widget reloads, and cloud sync.
 @MainActor
 public final class AppModel: ObservableObject {
     /// A reserved filter value representing uncategorized (“General”) cadences.
@@ -63,12 +34,10 @@ public final class AppModel: ObservableObject {
     public static let generalCategoryFilterID = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!
     @Published public var document: StoreDocument
     @Published public var settings: UserSettings
-    @Published public var lastUndo: UndoEntry?
 
     private let store: CountdownStore
     private let notifier: NotificationScheduler
     public let sync: CloudSync
-    private let undo = UndoLog()
 
     public init() {
         self.store = CountdownStore()
@@ -82,9 +51,6 @@ public final class AppModel: ObservableObject {
 
     public var countdowns: [Countdown] {
         var list = document.countdowns
-        if !settings.showArchived {
-            list = list.filter { !$0.archived }
-        }
         if let filter = settings.categoryFilter {
             if filter == Self.generalCategoryFilterID {
                 list = list.filter { $0.categoryID == nil }
@@ -159,11 +125,6 @@ public final class AppModel: ObservableObject {
         reload()
     }
 
-    public func setArchived(_ archived: Bool, for id: UUID) {
-        store.setArchived(archived, for: id)
-        reload()
-    }
-
     public func setPinned(_ pinned: Bool, for id: UUID) {
         store.setPinned(pinned, for: id)
         reload()
@@ -222,11 +183,6 @@ public final class AppModel: ObservableObject {
         reload()
     }
 
-    public func setShowArchived(_ flag: Bool) {
-        settings.showArchived = flag
-        reload()
-    }
-
     public func setAppearance(_ mode: AppearanceMode) {
         settings.appearance = mode
         reload()
@@ -246,21 +202,18 @@ public final class AppModel: ObservableObject {
         }
     }
 
-    public func replaceDocument(_ document: StoreDocument, archiveBeforeSync: Bool = false) {
+    public func replaceDocument(_ document: StoreDocument) {
         store.replaceDocument(document)
         reload()
     }
 
     // MARK: - Reset
 
-    /// Resets a countdown to the current moment (or a chosen date) and records
-    /// the previous completion in its history.
+    /// Resets a countdown to the current moment (or a chosen date).
     public func reset(_ id: UUID, to date: Date) {
-        guard let before = document.countdowns.first(where: { $0.id == id }) else { return }
-        undo.record("Reset “\(before.name)”", for: id, before: before)
+        guard document.countdowns.contains(where: { $0.id == id }) else { return }
 
         store.update(id) { countdown in
-            let previous = CountdownMath.expirationDate(for: countdown, now: .now, calendar: .current)
             // A reset is an explicit restart, so it also resumes a paused cadence.
             countdown.paused = false
             switch countdown.schedule.mode {
@@ -269,12 +222,7 @@ public final class AppModel: ObservableObject {
             case .byDate:
                 countdown.schedule.byDate = date
             }
-            countdown.history.insert(
-                ResetEntry(performedAt: .now, resetTo: date, previousExpiration: previous),
-                at: 0
-            )
         }
-        lastUndo = undo.entry(for: id)
         reload()
     }
 
@@ -282,10 +230,8 @@ public final class AppModel: ObservableObject {
     public func reset(_ id: UUID, withRemaining amount: Int, unit: TimeUnit) {
         let now = Date.now
         let target = CountdownMath.advance(now, by: Period(amount: amount, unit: unit), calendar: .current)
-        guard let before = document.countdowns.first(where: { $0.id == id }) else { return }
-        undo.record("Reset “\(before.name)”", for: id, before: before)
+        guard document.countdowns.contains(where: { $0.id == id }) else { return }
         store.update(id) { countdown in
-            let previous = CountdownMath.expirationDate(for: countdown, now: now, calendar: .current)
             countdown.paused = false
             switch countdown.schedule.mode {
             case .recurring:
@@ -300,19 +246,7 @@ public final class AppModel: ObservableObject {
                 countdown.schedule.byDate = target
                 countdown.schedule.anchor = now
             }
-            countdown.history.insert(ResetEntry(performedAt: now, resetTo: target, previousExpiration: previous), at: 0)
         }
-        reload()
-    }
-
-    /// Restores the countdown to the state captured before its last reset.
-    public func undoReset(_ id: UUID) {
-        guard let entry = undo.remove(id: id) else {
-            lastUndo = nil
-            return
-        }
-        store.replace(entry.before)
-        lastUndo = nil
         reload()
     }
 
@@ -337,16 +271,13 @@ public final class AppModel: ObservableObject {
 
 public struct UserSettings {
     public var sortMode: Sorting
-    public var showArchived: Bool
     public var appearance: AppearanceMode
     public var categoryFilter: UUID?
 
     public init(sortMode: Sorting,
-                showArchived: Bool,
                 appearance: AppearanceMode,
                 categoryFilter: UUID? = nil) {
         self.sortMode = sortMode
-        self.showArchived = showArchived
         self.appearance = appearance
         self.categoryFilter = categoryFilter
     }
@@ -355,7 +286,6 @@ public struct UserSettings {
 
     private static let keys = (
         sortMode: "settings.sortMode",
-        showArchived: "settings.showArchived",
         appearance: "settings.appearance",
         categoryFilter: "settings.categoryFilter"
     )
@@ -364,7 +294,6 @@ public struct UserSettings {
         let saved = defaults.string(forKey: keys.sortMode)
         let mode = saved.flatMap(Sorting.init(rawValue:)) ?? .name
 
-        let archived = defaults.bool(forKey: keys.showArchived)
         let appearanceRaw = defaults.string(forKey: keys.appearance)
         let appearance = appearanceRaw.flatMap(AppearanceMode.init(rawValue:)) ?? .system
 
@@ -372,14 +301,12 @@ public struct UserSettings {
         let filter = filterRaw.flatMap(UUID.init(uuidString:))
 
         return UserSettings(sortMode: mode,
-                            showArchived: archived,
-                            appearance: appearance,
+                             appearance: appearance,
                             categoryFilter: filter)
     }
 
     public func save() {
         UserDefaults.standard.set(sortMode.rawValue, forKey: UserSettings.keys.sortMode)
-        UserDefaults.standard.set(showArchived, forKey: UserSettings.keys.showArchived)
         UserDefaults.standard.set(appearance.rawValue, forKey: UserSettings.keys.appearance)
         UserDefaults.standard.set(categoryFilter?.uuidString, forKey: UserSettings.keys.categoryFilter)
     }

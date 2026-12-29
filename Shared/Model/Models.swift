@@ -132,28 +132,6 @@ public struct Category: Codable, Hashable, Identifiable {
     }
 }
 
-// MARK: - Reset history
-
-public struct ResetEntry: Codable, Hashable, Identifiable {
-    public var id: UUID
-    /// When the reset action was performed.
-    public var performedAt: Date
-    /// The completion date the user picked (defaults to "now").
-    public var resetTo: Date
-    /// The expiration date prior to this reset.
-    public var previousExpiration: Date?
-
-    public init(id: UUID = UUID(),
-                performedAt: Date,
-                resetTo: Date,
-                previousExpiration: Date?) {
-        self.id = id
-        self.performedAt = performedAt
-        self.resetTo = resetTo
-        self.previousExpiration = previousExpiration
-    }
-}
-
 // MARK: - Schedule
 
 public struct Schedule: Codable, Hashable {
@@ -211,14 +189,12 @@ public struct Countdown: Codable, Hashable, Identifiable {
     public var notify: NotifyPrefs
     public var pinned: Bool
     public var order: Int
-    public var archived: Bool
     /// Optional for backward-compatible decoding of documents written before
     /// pausing was introduced. Nil means not paused.
     public var paused: Bool?
     /// When enabled, a fixed-date cadence advances by its configured period
     /// after it expires. Recurring cadences already do this inherently.
     public var autoReset: Bool?
-    public var history: [ResetEntry]
     public var createdAt: Date
     public var updatedAt: Date
 
@@ -233,10 +209,8 @@ public struct Countdown: Codable, Hashable, Identifiable {
                 notify: NotifyPrefs = NotifyPrefs(),
                 pinned: Bool = false,
                  order: Int = 0,
-                 archived: Bool = false,
                  paused: Bool = false,
                  autoReset: Bool = false,
-                 history: [ResetEntry] = [],
                 createdAt: Date = Date(),
                 updatedAt: Date = Date()) {
         self.id = id
@@ -250,10 +224,8 @@ public struct Countdown: Codable, Hashable, Identifiable {
         self.notify = notify
         self.pinned = pinned
         self.order = order
-        self.archived = archived
         self.paused = paused
         self.autoReset = autoReset
-        self.history = history
         self.createdAt = createdAt
         self.updatedAt = updatedAt
     }

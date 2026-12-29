@@ -83,7 +83,7 @@ struct CountdownEntity: AppEntity, Identifiable, Hashable, Codable {
     static var all: [CountdownEntity] {
         let document = CountdownStoreReader.load()
         return document.countdowns
-            .filter { !$0.archived && !$0.isPaused }
+            .filter { !$0.isPaused }
             .sorted { $0.name < $1.name }
             .map { CountdownEntity(id: $0.id, name: $0.name) }
     }

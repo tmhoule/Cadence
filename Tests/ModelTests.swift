@@ -196,36 +196,6 @@ final class ModelTests: XCTestCase {
         XCTAssertEqual(decoded.color, "#3366FF")
     }
 
-    // MARK: - ResetEntry
-
-    func testResetEntryCodableRoundTrip() throws {
-        let id = UUID()
-        let entry = ResetEntry(
-            id: id,
-            performedAt: TestDate.utc(2023, 11, 14, 22, 13, 20),
-            resetTo: TestDate.utc(2023, 11, 13, 10, 0, 0),
-            previousExpiration: TestDate.utc(2023, 11, 20, 8, 30, 0)
-        )
-        let data = try JSONEncoder.cadence.encode(entry)
-        let decoded = try JSONDecoder.cadence.decode(ResetEntry.self, from: data)
-        XCTAssertEqual(entry, decoded)
-        XCTAssertEqual(decoded.id, id)
-        XCTAssertEqual(decoded.performedAt, TestDate.utc(2023, 11, 14, 22, 13, 20))
-        XCTAssertEqual(decoded.resetTo, TestDate.utc(2023, 11, 13, 10, 0, 0))
-        XCTAssertEqual(decoded.previousExpiration, TestDate.utc(2023, 11, 20, 8, 30, 0))
-    }
-
-    func testResetEntryWithNoPreviousExpiration() throws {
-        let id = UUID()
-        let performed = TestDate.utc(2024, 1, 1, 0, 0, 0)
-        let entry = ResetEntry(id: id, performedAt: performed, resetTo: performed, previousExpiration: nil)
-        XCTAssertNil(entry.previousExpiration)
-        let data = try JSONEncoder.cadence.encode(entry)
-        let decoded = try JSONDecoder.cadence.decode(ResetEntry.self, from: data)
-        XCTAssertEqual(entry, decoded)
-        XCTAssertNil(decoded.previousExpiration)
-    }
-
     // MARK: - Schedule
 
     func testScheduleDefaults() {
@@ -272,8 +242,6 @@ final class ModelTests: XCTestCase {
         XCTAssertNil(countdown.categoryID)
         XCTAssertTrue(countdown.thresholds.isEmpty)
         XCTAssertFalse(countdown.pinned)
-        XCTAssertFalse(countdown.archived)
-        XCTAssertEqual(countdown.history.count, 0)
     }
 
     func testCountdownIdentity() {

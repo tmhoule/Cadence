@@ -42,7 +42,7 @@ public struct NotificationScheduler {
         let calendar = Calendar.current
         var requests: [UNNotificationRequest] = []
 
-        for countdown in document.countdowns where !countdown.archived && !countdown.isPaused {
+        for countdown in document.countdowns where !countdown.isPaused {
             let plan = NotificationPlan.plan(for: countdown, now: now, calendar: calendar)
             for item in plan {
                 let content = UNMutableNotificationContent()

@@ -106,7 +106,7 @@ struct SettingsView: View {
         switch result {
         case .success(let url):
             if let doc = ImportExport.importData(from: url) {
-                model.replaceDocument(doc, archiveBeforeSync: true)
+                model.replaceDocument(doc)
             }
         case .failure:
             break
