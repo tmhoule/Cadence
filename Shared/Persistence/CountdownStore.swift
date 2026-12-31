@@ -173,12 +173,11 @@ public final class CountdownStore {
         touch()
     }
 
-    /// Moves a countdown to the top (or a given position) in the manual order.
-    public func move(id: UUID, toTop: Bool = false) {
+    /// Moves a countdown to the top of the manual order.
+    public func move(id: UUID) {
         let orders = document.countdowns.map(\.order)
         let target = (orders.min() ?? 0) - 1
         update(id) { $0.order = target }
-        _ = toTop
     }
 
     /// Replaces the entire document (used by import / cloud sync).
@@ -197,7 +196,7 @@ public final class CountdownStore {
         touch()
     }
 
-    public func categories(sorted: Bool = true) -> [Category] {
+    public func categories() -> [Category] {
         document.categories.sorted { $0.name < $1.name }
     }
 

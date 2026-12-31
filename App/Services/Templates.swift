@@ -46,8 +46,8 @@ public enum TemplateLibrary {
         CountdownTemplate(name: "Home & Auto", subtitle: "Biennial",
                           symbol: "house.and.flag",
                           period: Period(amount: 2, unit: .years)),
-        CountdownTemplate(name: "Aboadt Flight (Sep land)", subtitle: "90-Day window",
-                          symbol: "tree.airplane",
+        CountdownTemplate(name: "Abroad Flight (Sep land)", subtitle: "90-Day window",
+                          symbol: "airplane",
                           period: Period(amount: 3, unit: .months),
                           accent: "#4A9FE8",
                           thresholds: [

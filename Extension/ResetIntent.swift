@@ -43,10 +43,13 @@ struct ResetCountdownIntent: AppIntent {
         return .result()
     }
 
-    /// Mirrors the app's reset: move the schedule's reference to "now" and
+    /// Mirrors the app's reset: re-anchor the schedule (or re-set its date) to
+    /// "now" and resume a paused cadence, since a reset is an explicit restart.
     private func applyReset(to entity: CountdownEntity) {
         let store = CountdownStore()
         store.update(entity.id) { countdown in
+            // A reset is an explicit restart, so it also resumes a paused cadence.
+            countdown.paused = false
             switch countdown.schedule.mode {
             case .recurring:
                 countdown.schedule.anchor = .now

@@ -79,46 +79,6 @@ enum WidgetData {
         CountdownStoreReader.load()
     }
 
-    /// The visible, active countdowns, filtered and ordered per configuration.
-    static func selectedCountdowns(_ document: StoreDocument,
-                                   config: CadenceConfigurationIntent) -> [Countdown] {
-        let live = document.countdowns.filter { !$0.isPaused }
-
-        let selected: [Countdown]
-        switch config.mode {
-        case .pinned:
-            selected = live.filter { $0.pinned }
-        case .soonest:
-            selected = live
-        case .category:
-            if let category = config.category {
-                selected = live.filter { $0.categoryID == category.id }
-            } else {
-                selected = live
-            }
-        case .specific:
-            if let countdown = config.countdown {
-                selected = live.filter { $0.id == countdown.id }
-            } else {
-                selected = live
-            }
-        case .nextToExpire:
-            selected = live
-        }
-
-        // Soonest-first by remaining seconds, then by name for stability.
-        let sorted = selected.sorted { first, second in
-            let a = remainingSeconds(first)
-            let b = remainingSeconds(second)
-            if a != b { return a < b }
-            if first.pinned != second.pinned { return first.pinned }
-            return first.name < second.name
-        }
-
-        let capped = max(1, min(config.count ?? CadenceConfigurationIntent.defaultCount, 20))
-        return Array(sorted.prefix(capped))
-    }
-
     static func remainingSeconds(_ countdown: Countdown) -> Int {
         let expiration = CountdownMath.expirationDate(for: countdown, now: .now, calendar: .current)
         let seconds = expiration.timeIntervalSinceNow

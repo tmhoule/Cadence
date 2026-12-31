@@ -42,6 +42,9 @@ public final class AppModel: ObservableObject {
     private var previouslyExpiredIDs: Set<UUID> = []
     private var hasEstablishedExpiryState = false
     private var isAppActive = false
+    /// Held so the observer can be removed and the poll task cancelled on teardown.
+    private var syncObserver: NSObjectProtocol?
+    private var expiryPollTask: Task<Void, Never>?
 
     public init() {
         self.store = CountdownStore()
@@ -49,12 +52,41 @@ public final class AppModel: ObservableObject {
         self.settings = UserSettings.load()
         self.notifier = NotificationScheduler()
         self.sync = CloudSync(store: store)
-        Task { [weak self] in
+        // Adopt changes pushed by other devices while the app is running.
+        self.syncObserver = NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.pullIfRemoteNewer()
+            }
+        }
+        startExpiryPolling()
+    }
+
+    deinit {
+        if let syncObserver {
+            NotificationCenter.default.removeObserver(syncObserver)
+        }
+        expiryPollTask?.cancel()
+    }
+
+    /// Starts the foreground cadence-detection loop. The task is held so it can
+    /// be cancelled when the app leaves the foreground.
+    private func startExpiryPolling() {
+        guard expiryPollTask == nil else { return }
+        expiryPollTask = Task { [weak self] in
             while !Task.isCancelled {
                 try? await Task.sleep(for: .seconds(1))
                 self?.detectExpiryTransition()
             }
         }
+    }
+
+    private func stopExpiryPolling() {
+        expiryPollTask?.cancel()
+        expiryPollTask = nil
     }
 
     // MARK: - Read
@@ -160,8 +192,8 @@ public final class AppModel: ObservableObject {
         reload()
     }
 
-    public func move(id: UUID, toTop: Bool) {
-        store.move(id: id, toTop: toTop)
+    public func move(id: UUID) {
+        store.move(id: id)
         reload()
     }
 
@@ -285,7 +317,15 @@ public final class AppModel: ObservableObject {
     /// still cover expiry while the app is backgrounded or closed.
     public func setAppActive(_ active: Bool) {
         isAppActive = active
-        if active { detectExpiryTransition() }
+        if active {
+            // Adopt any remote changes while we were away, then resume the
+            // foreground cadence check.
+            pullIfRemoteNewer()
+            startExpiryPolling()
+            detectExpiryTransition()
+        } else {
+            stopExpiryPolling()
+        }
     }
 
     private func detectExpiryTransition() {
